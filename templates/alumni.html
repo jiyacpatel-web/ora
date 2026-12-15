@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ORA - Alumni Directory</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #001b36;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 70px;
+            background: #00172e;
+            border-bottom: 1px solid #c99845;
+        }
+
+        header h1 {
+            color: #f2bd57;
+            font-size: 22px;
+            font-family: Georgia, serif;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 14px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f2bd57;
+        }
+
+        .btn {
+            background: #f2bd57;
+            color: black;
+            padding: 14px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #f2bd57;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero {
+            min-height: 430px;
+            background:
+                linear-gradient(to right, rgba(0,20,45,0.95), rgba(0,20,45,0.6)),
+                url('/static/school.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 90px 90px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 72px;
+            line-height: 1.05;
+            margin: 10px 0;
+        }
+
+        .hero h1 span {
+            color: #f2bd57;
+        }
+
+        .hero h4 {
+            color: #f2bd57;
+            letter-spacing: 4px;
+            font-size: 22px;
+        }
+
+        .hero p {
+            max-width: 560px;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 45px 20px 20px;
+        }
+
+        .section-title h4 {
+            color: #f2bd57;
+            letter-spacing: 4px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-top: 10px;
+        }
+
+        .search-box {
+            margin: 25px 70px;
+            padding: 30px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(242,189,87,0.5);
+            background: #00172e;
+            color: white;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: #f2bd57;
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 30px 70px 50px;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 1px solid #f2bd57;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 34px;
+            color: #f2bd57;
+            background: rgba(242,189,87,0.08);
+        }
+
+        .profile-card h3 {
+            color: #f2bd57;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .profile-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: 1px solid #f2bd57;
+            border-radius: 20px;
+            color: #f2bd57;
+            font-size: 14px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 30px 70px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+
+        .card p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .legacy {
+            padding: 45px 90px;
+            border-top: 1px solid #c99845;
+            border-bottom: 1px solid #c99845;
+        }
+
+        .legacy h2 {
+            color: #f2bd57;
+            font-family: Georgia, serif;
+            font-size: 34px;
+        }
+
+        .legacy p {
+            font-size: 22px;
+        }
+
+        footer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding: 45px 70px;
+            background: #00172e;
+        }
+
+        footer h3 {
+            color: #f2bd57;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        footer p {
+            line-height: 1.6;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background: #00172e;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>The Old<br>RKCIans Association</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About ORA</a>
+        <a href="/events">Events</a>
+        <a href="/alumni">Alumni Directory</a>
+        <a href="/community">Community</a>
+        <a href="/support">Support</a>
+        <a href="/login">Login</a>
+        <a class="btn" href="/membership">Apply for Membership</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1><span>Alumni</span><br>Directory</h1>
+    <h4>FIND • CONNECT • GROW</h4>
+
+    <p>
+        Explore the ORA alumni network and reconnect with RKCians by batch,
+        city, country or profession. The directory helps alumni build meaningful
+        personal and professional connections.
+    </p>
+
+    <a class="btn" href="/membership">Join Directory</a>
+    <a class="btn-outline" href="/login">Member Login</a>
+</section>
+
+<section class="section-title">
+    <h4>SEARCH THE NETWORK</h4>
+    <h2>Find RKC Alumni</h2>
+</section>
+
+<section class="search-box">
+    <input type="text" placeholder="Search by name">
+    <select>
+        <option>Select Batch</option>
+        <option>2024</option>
+        <option>2023</option>
+        <option>2022</option>
+        <option>2021</option>
+        <option>2020</option>
+    </select>
+    <input type="text" placeholder="City or Country">
+    <button>Search Alumni</button>
+</section>
+
+<section class="directory-grid">
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        <h3>Rahul Mehta</h3>
+        <p><strong>Batch:</strong> 2018</p>
+        <p><strong>Profession:</strong> Software Engineer</p>
+        <p><strong>Location:</strong> Ahmedabad, India</p>
+        <span class="badge">View Profile</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        <h3>Ananya Shah</h3>
+        <p><strong>Batch:</strong> 2020</p>
+        <p><strong>Profession:</strong> Business Analyst</p>
+        <p><strong>Location:</strong> Toronto, Canada</p>
+        <span class="badge">View Profile</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        <h3>Karan Patel</h3>
+        <p><strong>Batch:</strong> 2016</p>
+        <p><strong>Profession:</strong> Entrepreneur</p>
+        <p><strong>Location:</strong> Rajkot, India</p>
+        <span class="badge">View Profile</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        <h3>Priya Desai</h3>
+        <p><strong>Batch:</strong> 2019</p>
+        <p><strong>Profession:</strong> Marketing Manager</p>
+        <p><strong>Location:</strong> London, UK</p>
+        <span class="badge">View Profile</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        <h3>Dev Joshi</h3>
+        <p><strong>Batch:</strong> 2021</p>
+        <p><strong>Profession:</strong> Data Analyst</p>
+        <p><strong>Location:</strong> Mumbai, India</p>
+        <span class="badge">View Profile</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">👤</div>
+        <h3>Neha Trivedi</h3>
+        <p><strong>Batch:</strong> 2017</p>
+        <p><strong>Profession:</strong> Doctor</p>
+        <p><strong>Location:</strong> New York, USA</p>
+        <span class="badge">View Profile</span>
+    </div>
+</section>
+
+<section class="section-title">
+    <h4>DIRECTORY FEATURES</h4>
+    <h2>Connect With Confidence</h2>
+</section>
+
+<section class="features">
+    <div class="card">
+        <h3>Verified Members</h3>
+        <p>Only approved RKC alumni can access and appear in the directory.</p>
+    </div>
+
+    <div class="card">
+        <h3>Smart Search</h3>
+        <p>Find alumni by name, batch, profession, city or country.</p>
+    </div>
+
+    <div class="card">
+        <h3>Professional Network</h3>
+        <p>Discover mentors, collaborators and career opportunities.</p>
+    </div>
+
+    <div class="card">
+        <h3>Global Community</h3>
+        <p>Stay connected with RKCians living and working around the world.</p>
+    </div>
+</section>
+
+<section class="legacy">
+    <h2>Reconnect With the RKC Family</h2>
+    <p>Use the Alumni Directory to grow your network and strengthen lifelong relationships.</p>
+</section>
+
+<footer>
+    <div>
+        <h3>ABOUT ORA</h3>
+        <p>
+            ORA is the official alumni platform of The Old RKCIans Association.
+            Connect. Engage. Inspire.
+        </p>
+    </div>
+
+    <div>
+        <h3>QUICK LINKS</h3>
+        <a href="/about">About ORA</a><br>
+        <a href="/events">Events</a><br>
+        <a href="/alumni">Alumni Directory</a><br>
+        <a href="/community">Community</a>
+    </div>
+
+    <div>
+        <h3>SUPPORT</h3>
+        <a href="/help">Help Center</a><br>
+        <a href="/contact">Contact Us</a><br>
+        <a href="/privacy">Privacy Policy</a><br>
+        <a href="/terms">Terms & Conditions</a>
+    </div>
+
+    <div>
+        <h3>CONTACT US</h3>
+        <p>info@mnstechnologies.com</p>
+        <p>7600015215</p>
+        <p>www.ora-rkc.org</p>
+    </div>
+</footer>
+
+<div class="copyright">
+    © 2024 The Old RKCIans Association. All rights reserved.
+</div>
+
+</body>
+</html>

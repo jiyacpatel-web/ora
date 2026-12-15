@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About ORA</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #001b36;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 70px;
+            background: #00172e;
+            border-bottom: 1px solid #c99845;
+        }
+
+        header h1 {
+            color: #f2bd57;
+            font-size: 22px;
+            font-family: Georgia, serif;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 14px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f2bd57;
+        }
+
+        .btn {
+            background: #f2bd57;
+            color: black;
+            padding: 14px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .hero {
+            min-height: 430px;
+            background:
+                linear-gradient(to right, rgba(0,20,45,0.95), rgba(0,20,45,0.6)),
+                url('/static/school.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 90px 90px;
+        }
+
+        .hero h4 {
+            color: #f2bd57;
+            letter-spacing: 4px;
+            font-size: 22px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 76px;
+            line-height: 1.05;
+            margin: 10px 0;
+        }
+
+        .hero h1 span {
+            color: #f2bd57;
+        }
+
+        .hero p {
+            max-width: 620px;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 45px 20px 20px;
+        }
+
+        .section-title h4 {
+            color: #f2bd57;
+            letter-spacing: 4px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 35px 70px;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(242,189,87,0.35);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .about-card h2 {
+            color: #f2bd57;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-top: 0;
+        }
+
+        .about-card p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .offer-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 30px 70px 50px;
+        }
+
+        .offer-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .circle-icon {
+            width: 85px;
+            height: 85px;
+            border: 1px solid #f2bd57;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            color: #f2bd57;
+            margin: 0 auto 20px;
+        }
+
+        .offer-card h3 {
+            color: #f2bd57;
+            font-family: Georgia, serif;
+            font-size: 25px;
+        }
+
+        .offer-card p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .values {
+            margin: 25px 70px 55px;
+            padding: 35px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            border-top: 1px solid #c99845;
+            border-bottom: 1px solid #c99845;
+        }
+
+        .values h2 {
+            color: #f2bd57;
+            font-family: Georgia, serif;
+            font-size: 34px;
+            margin-top: 0;
+        }
+
+        .values ul {
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        .legacy {
+            padding: 45px 90px;
+            border-top: 1px solid #c99845;
+            border-bottom: 1px solid #c99845;
+        }
+
+        .legacy h2 {
+            color: #f2bd57;
+            font-family: Georgia, serif;
+            font-size: 34px;
+        }
+
+        .legacy p {
+            font-size: 22px;
+        }
+
+        footer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding: 45px 70px;
+            background: #00172e;
+        }
+
+        footer h3 {
+            color: #f2bd57;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        footer p {
+            line-height: 1.6;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background: #00172e;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>The Old<br>RKCIans Association</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About ORA</a>
+        <a href="/events">Events</a>
+        <a href="/alumni">Alumni Directory</a>
+        <a href="/community">Community</a>
+        <a href="/support">Support</a>
+        <a href="/login">Login</a>
+        <a class="btn" href="/membership">Apply for Membership</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1><span>About</span><br>ORA</h1>
+    <h4>CONNECT • ENGAGE • INSPIRE</h4>
+
+    <p>
+        The Old RKCIans Association is a dedicated alumni platform created for RKC alumni.
+        ORA helps former students stay connected, celebrate shared memories, support one
+        another, and continue the proud legacy of RKC.
+    </p>
+</section>
+
+<section class="section-title">
+    <h4>WHO WE ARE</h4>
+    <h2>Building Lifelong Alumni Connections</h2>
+</section>
+
+<section class="about-grid">
+    <div class="about-card">
+        <h2>Our Story</h2>
+        <p>
+            ORA brings together RKC alumni from different batches, cities, countries, and professions.
+            It is designed to be a trusted space where alumni can reconnect with classmates, discover
+            opportunities, share achievements, and remain part of the RKC family.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to connect, engage, and inspire alumni by creating opportunities for
+            networking, mentorship, professional growth, events, and community support. ORA helps
+            alumni strengthen relationships while giving back to future generations.
+        </p>
+    </div>
+</section>
+
+<section class="section-title">
+    <h4>WHAT ORA OFFERS</h4>
+    <h2>A Community Made for RKC Alumni</h2>
+</section>
+
+<section class="offer-section">
+    <div class="offer-card">
+        <div class="circle-icon">👥</div>
+        <h3>Connect</h3>
+        <p>
+            Find old friends, meet fellow alumni, and build meaningful relationships within the RKC network.
+        </p>
+    </div>
+
+    <div class="offer-card">
+        <div class="circle-icon">📅</div>
+        <h3>Engage</h3>
+        <p>
+            Stay updated with alumni events, reunions, announcements, community posts, and important updates.
+        </p>
+    </div>
+
+    <div class="offer-card">
+        <div class="circle-icon">💡</div>
+        <h3>Inspire</h3>
+        <p>
+            Share your journey, mentor younger alumni, support initiatives, and inspire future RKCians.
+        </p>
+    </div>
+</section>
+
+<section class="values">
+    <h2>Our Values</h2>
+    <ul>
+        <li><strong>Trust:</strong> A safe and verified space for genuine RKC alumni.</li>
+        <li><strong>Community:</strong> Bringing alumni together through shared memories and support.</li>
+        <li><strong>Growth:</strong> Encouraging mentorship, networking, and professional development.</li>
+        <li><strong>Legacy:</strong> Keeping the RKC spirit alive for current and future generations.</li>
+    </ul>
+</section>
+
+<section class="legacy">
+    <h2>Once an RKCian, Always an RKCian</h2>
+    <p>Join ORA and continue a lifelong connection with your RKC family.</p>
+</section>
+
+<footer>
+    <div>
+        <h3>ABOUT ORA</h3>
+        <p>
+            ORA is the official alumni platform of The Old RKCIans Association.
+            Connect. Engage. Inspire.
+        </p>
+    </div>
+
+    <div>
+        <h3>QUICK LINKS</h3>
+        <a href="/about">About ORA</a><br>
+        <a href="/events">Events</a><br>
+        <a href="/alumni">Alumni Directory</a><br>
+        <a href="/community">Community</a>
+    </div>
+
+    <div>
+        <h3>SUPPORT</h3>
+        <a href="/help">Help Center</a><br>
+        <a href="/contact">Contact Us</a><br>
+        <a href="/privacy">Privacy Policy</a><br>
+        <a href="/terms">Terms & Conditions</a>
+    </div>
+
+    <div>
+        <h3>CONTACT US</h3>
+        <p>info@mnstechnologies.com</p>
+        <p>7600015215</p>
+        <p>www.ora-rkc.org</p>
+    </div>
+</footer>
+
+<div class="copyright">
+    © 2024 The Old RKCIans Association. All rights reserved.
+</div>
+
+</body>
+</html>

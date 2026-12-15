@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ORA</title>
+
+    <style>
+
+    body {
+        margin: 0; /* Remove browser's default page spacing */
+
+            font-family: Arial, sans-serif; /* Default font for the page */
+            background: #001b36; /* Background color */
+            color: white; /* Default text color */  }
+
+        header {
+            display: flex; /* Use Flexbox for arrangement */
+            justify-content: space-between; /* Space between logo and nav */
+            align-items: center; /* Vertically center items */
+            padding: 25px 70px; /* Space around content */
+            background: #00172e; /* Header background color */
+            border-bottom: 1px solid #c99845; /* Subtle bottom border */
+        }
+        header h1 {
+            color: #f2bd57; /* Logo color */
+            font-size: 22px; /* Logo font size */
+            font-family: Georgia, serif; /* Logo font style */
+        }
+
+        nav a {
+            color: white;/* Navigation link color */
+            text-decoration: none;/* Remove underline from links */
+            margin: 0 14px;/* Space between links */
+            font-size: 15px;/* Navigation link font size */
+        }
+        nav a:hover { /* Hover effect for navigation links */
+            color: #f2bd57; /* Change color on hover */
+        }
+
+        .btn { /* Button styling */
+            background: #f2bd57; /* Button background color */
+            color: black; /* Button text color */
+            padding: 14px 24px; /* Button padding */
+            border-radius: 6px; /* Rounded corners */
+            text-decoration: none;  /* Remove underline from button links */
+            font-weight: bold;  /* Bold text for buttons */
+            display: inline-block; /* Ensure buttons are inline elements */
+            margin-right: 15px; /* Space between buttons */
+        }
+        .btn-outline { /*Outline button styling */
+            background: transparent; /* Transparent background */
+            border: 1px solid #f2bd57; /* Border color */
+            color: white; /* Button text color */
+            padding: 14px 24px; /* Button padding */
+            border-radius: 6px; /* Rounded corners */
+            text-decoration: none; /* Remove underline from button links */
+            display: inline-block; /* Ensure buttons are inline elements */
+        }
+        .hero {
+            min-height: 600px; /* minimum height for hero section */
+            background: /* Overlay with gradient for better text visibility */
+                linear-gradient(to right, rgba(0,20,45,0.95), rgba(0,20,45,0.6)), /* background gradient overlay */
+                url('/static/school.jpg'); /* Background image */
+            background-size: cover; /* Ensure the image covers the entire section */
+            background-position: center; /* Center the background image */
+            padding: 90px 90px; /* Space around content */
+        }
+        .hero h4 { /* Subheading styling in hero section */
+            color: #f2bd57; /* Subheading color */
+            letter-spacing: 4px; /* Spacing between letters */
+            font-size: 22px; /* Subheading font size */
+        }
+        .hero h1 { /* Main heading styling in hero section */
+            font-family: Georgia, serif; /* Main heading font style */
+            font-size: 78px; /* Main heading font size */
+            line-height: 1.05; /* Line height for better spacing */
+            margin: 10px 0; /* space above and below the main heading */
+        }
+
+        .hero h1 span { /* Highlighted text in main heading */
+            color: #f2bd57; /* Highlight color */
+        }
+
+        .hero p { /* Paragraph styling in hero section */
+            max-width: 470px; /* Limit paragraph width for better readability */
+            font-size: 20px; /* Paragraph font size */
+            line-height: 1.7; /* Line height for better readability */
+        }
+        .section-title { /* Section title styling */
+            text-align: center; /* Center align text */
+            padding: 40px 20px 20px; /* Space around section title */
+        }
+
+        .section-title h4 { /* Subheading styling in section title */
+            color: #f2bd57; /* Subheading color */
+            letter-spacing: 4px; /* Spacing between letters */
+        }
+
+        .features {/* Features section styling */
+            display: grid; /* Use CSS Grid for layout */
+            grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+            gap: 25px; /* Space between grid items */
+            padding: 30px 70px; /* Space around features section */
+        }
+        .card { /* Individual feature card styling */
+            background: rgba(255,255,255,0.06); /* Semi-transparent background for card */
+            border: 1px solid rgba(255,255,255,0.15); /* Subtle border for card */
+            border-radius: 12px; /* Rounded corners for card */
+            padding: 35px 25px; /* Space inside the card */
+            text-align: center; /* Center align text in card */
+        }
+
+        .card h3 { /* Heading styling in feature cards */
+            font-family: Georgia, serif; /* Heading font style */
+            font-size: 24px; /* Heading font size */
+        }
+        
+        .card p { /* Paragraph styling in feature cards */
+            font-size: 17px; /* Paragraph font size */
+            line-height: 1.6; /* Line height for better readability */
+        }
+
+        .stats { /* Statistics section styling */
+            margin: 30px 70px; /* Space around stats section */
+            padding: 30px; /* Space inside stats section */
+            display: grid; /* Use CSS Grid for layout */
+            grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+            background: rgba(255,255,255,0.06); /* Semi-transparent background for stats section */
+            border-radius: 12px; /* Rounded corners for stats section */
+            text-align: center; /* Center align text in stats section */
+        }
+
+        .stats p { /* Paragraph styling in stats section */
+            font-size: 20px; /* Paragraph font size */
+        }
+
+        .stats strong { /* Strong text styling in stats section */
+            color: #f2bd57; /* Highlight color for numbers */
+            font-size: 32px; /* Font size for numbers */
+        }
+
+        .legacy { /* Legacy section styling */
+            padding: 45px 90px; /* Space around legacy section */
+            border-top: 1px solid #c99845; /* Subtle top border */
+            border-bottom: 1px solid #c99845;
+        }
+
+        .legacy h2 { /* Heading styling in legacy section */
+            color: #f2bd57; /* Heading color */
+            font-family: Georgia, serif; /* Heading font style */
+            font-size: 34px; /* Heading font size */
+        }
+
+        .legacy p { /* Paragraph styling in legacy section */
+            font-size: 22px; /* Paragraph font size */
+        }
+
+        footer { /* Footer styling */
+            display: grid; /* Use CSS Grid for layout */
+            grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+            gap: 40px; /* Space between grid items */
+            padding: 45px 70px; /* Space around footer */
+            background: #00172e; /* Footer background color */
+        }
+
+        footer h3 { /* Heading styling in footer */
+            color: #f2bd57; /* Heading color */
+            font-size: 16px; /* Heading font size */
+            letter-spacing: 1px; /* Spacing between letters */
+        }
+
+        footer a { /* Link styling in footer */
+            color: white; /* Link color */
+            text-decoration: none;  /* Remove underline from links */
+            line-height: 2; /* Line height for better spacing between links */
+        }
+
+        footer p { /* Paragraph styling in footer */
+            line-height: 1.6; /* Line height for better readability */
+        }
+
+        .copyright { /* Copyright section styling */
+            text-align: center; /* Center align text */
+            padding: 20px; /* Space around copyright section */
+            background: #00172e; /* Background color for copyright section */
+            border-top: 1px solid rgba(255,255,255,0.15); /* Subtle top border for separation */
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <h1>The Old<br>RKCIans Association</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About ORA</a>
+        <a href="/events">Events</a>
+        <a href="/alumni">Alumni Directory</a>
+        <a href="/community">Community</a>
+        <a href="/support">Support</a>
+        <a href="/login">Login</a>
+        <a class="btn" href="/membership">Apply for Membership</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1><span>Welcome to</span><br>ORA</h1>
+    <h4>CONNECT • ENGAGE • INSPIRE</h4>
+
+    <p>
+        ORA is a secure platform designed exclusively for RKC alumni,
+        providing a trusted space to connect with fellow alumni, engage
+        with the community, and inspire future generations.
+    </p>
+
+    <p>
+        Through verified membership access, alumni can build meaningful
+        connections, stay updated on events, share experiences, and
+        strengthen lifelong relationships.
+    </p>
+
+    <a class="btn" href="/membership">Apply for Membership</a>
+    <a class="btn-outline" href="/login">Login</a>
+</section>
+
+<section class="section-title">
+    <h4>EVERY CONNECTION MATTERS</h4>
+    <h2>Everything you need in one place</h2>
+</section>
+
+<section class="features">
+    <div class="card">
+        <h3>Verified & Secure</h3>
+        <p>Safe and trusted platform exclusively for verified RKC alumni.</p>
+    </div>
+
+    <div class="card">
+        <h3>Events & RSVP</h3>
+        <p>Stay updated on alumni events and RSVP to upcoming gatherings.</p>
+    </div>
+
+    <div class="card">
+        <h3>Alumni Directory</h3>
+        <p>Find and connect with alumni by batch, city, country or profession.</p>
+    </div>
+
+    <div class="card">
+        <h3>Community Posts</h3>
+        <p>Share updates, business opportunities and inspiring stories.</p>
+    </div>
+</section>
+
+<section class="stats">
+    <p><strong>1000+</strong><br>RKC Alumni</p>
+    <p><strong>25+</strong><br>Countries</p>
+    <p><strong>200+</strong><br>Events Hosted</p>
+    <p><strong>Unlimited</strong><br>Connections</p>
+</section>
+
+<section class="legacy">
+    <h2>Once an RKCian, Always an RKCian</h2>
+    <p>Join ORA today and be part of a legacy that lasts forever.</p>
+</section>
+
+<footer>
+    <div>
+        <h3>ABOUT ORA</h3>
+        <p>
+            ORA is the official alumni platform of The Old RKCIans Association.
+            Connect. Engage. Inspire.
+        </p>
+    </div>
+
+    <div>
+        <h3>QUICK LINKS</h3>
+        <a href="/about">About ORA</a><br>
+        <a href="/events">Events</a><br>
+        <a href="/alumni">Alumni Directory</a><br>
+        <a href="/community">Community</a>
+    </div>
+
+    <div>
+        <h3>SUPPORT</h3>
+        <a href="/help">Help Center</a><br>
+        <a href="/contact">Contact Us</a><br>
+        <a href="/privacy">Privacy Policy</a><br>
+        <a href="/terms">Terms & Conditions</a>
+    </div>
+
+    <div>
+        <h3>CONTACT US</h3>
+        <p>info@mnstechnologies.com</p>
+        <p>7600015215</p>
+        <p>www.ora-rkc.org</p>
+    </div>
+</footer>
+
+<div class="copyright">
+    © 2024 The Old RKCIans Association. All rights reserved.
+</div>
+
+</body>
+</html>

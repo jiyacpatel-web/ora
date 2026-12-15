@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ORA Login</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial,sans-serif;
+            background:#001b36;
+            color:white;
+        }
+
+        header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:25px 70px;
+            background:#00172e;
+            border-bottom:1px solid #c99845;
+        }
+
+        header h1{
+            color:#f2bd57;
+            font-size:22px;
+            font-family:Georgia,serif;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 14px;
+        }
+
+        nav a:hover{
+            color:#f2bd57;
+        }
+
+        .btn{
+            background:#f2bd57;
+            color:black;
+            padding:12px 20px;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .login-section{
+            min-height:80vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+            linear-gradient(to right,
+            rgba(0,20,45,0.95),
+            rgba(0,20,45,0.7)),
+            url('/static/school.jpg');
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .login-box{
+            width:420px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.15);
+            border-radius:12px;
+            padding:40px;
+            text-align:center;
+        }
+
+        .login-box h2{
+            color:#f2bd57;
+            font-family:Georgia,serif;
+            font-size:36px;
+            margin-bottom:10px;
+        }
+
+        .login-box p{
+            margin-bottom:25px;
+            color:#ddd;
+        }
+
+        .input-group{
+            margin-bottom:18px;
+            text-align:left;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:8px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            box-sizing:border-box;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:14px;
+            background:#f2bd57;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .login-btn:hover{
+            background:#ddb04f;
+        }
+
+        .links{
+            margin-top:20px;
+        }
+
+        .links a{
+            color:#f2bd57;
+            text-decoration:none;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#00172e;
+            border-top:1px solid rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>The Old<br>RKCIans Association</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About ORA</a>
+        <a href="/events">Events</a>
+        <a href="/alumni">Alumni Directory</a>
+        <a href="/community">Community</a>
+        <a href="/support">Support</a>
+        <a href="/login">Login</a>
+        <a class="btn" href="/membership">Apply for Membership</a>
+    </nav>
+</header>
+
+<section class="login-section">
+
+    <div class="login-box">
+
+        <h2>Member Login</h2>
+
+        <p>Access your ORA alumni account</p>
+
+        <form>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter your email">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password">
+            </div>
+
+            <button class="login-btn" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="links">
+            <p>
+                <a href="#">Forgot Password?</a>
+            </p>
+
+            <p>
+                Not a member?
+                <a href="/membership">Apply for Membership</a>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2024 The Old RKCIans Association. All rights reserved.
+</footer>
+
+</body>
+</html>
